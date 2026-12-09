@@ -1,0 +1,42 @@
+INSEA   /   COURS DE MACHINE LEARNING 
+MINI-PROJET 04  ·  ANNÉE UNIVERSITAIRE 2026–2027   |   1 
+MINI-PROJET 04 
+Prévision de la demande de vélos en libre-service 
+1   Contexte et problématique 
+Un service de vélos en libre -service souhaite estimer la demande horaire selon le calendrier et les conditions météorologiques. À partir 
+des données historiques  de 2011 –2012, comparer plusieurs méthodes de régression et évaluer leur aptitude à prévoir une période 
+ultérieure, sans exploiter d’informations issues de la cible. 
+Question centrale : Quel modèle estime le mieux les locations horaires sur une période fut ure et comment varient ses erreurs selon 
+l’heure ? 
+2   Jeu de données public 
+Source Bike Sharing — UCI Machine Learning Repository 
+Description 17 389 observations horaires (2011–2012) · météo et calendrier 
+Variable cible Nombre total de locations de vélos par heure : cnt (fichier hour.csv) 
+ 
+Accès et téléchargement : fiche officielle UCI  |  https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset 
+3   Algorithmes à comparer (Liste non exhaustive) 
+Méthode de Machine Learning Hyperparamètre(s) à étudier 
+Régression linéaire modèle de référence (sans réglage) 
+Régression Ridge alpha 
+Arbre de régression profondeur maximale 
+Random Forest Regressor nombre d’arbres, profondeur 
+Gradient Boosting Regressor nombre d’arbres, learning_rate 
+ 
+4   Évaluation des performances 
+MAE, RMSE et coefficient de détermination R². Compléter les scores globaux par une analyse des erreurs selon l’heure de la journée. 
+5   Protocole expérimental obligatoire 
+1. Utiliser hour.csv ; analyser les variables météo, le calendrier et la demande cnt ; ordonner les lignes par date et heure. 
+2. Séparation chronologique : 80 % des premières observations pour le train, 20 % des dernières pour le test. 
+3. Exclure cnt des entrées ainsi que casual et registered (dont la somme vaut cnt), et l’identifiant instant ; préparer les autres variables. 
+4. Comparer les cinq modèles ; régler quatre modèles par TimeSeriesSplit uniquement sur le train, avec pipeline si nécessaire. 
+5. Évaluer une seule fois sur le test chronologique ; produire un tableau de MAE, RMSE et R². 
+6. Discuter les erreurs aux heures de pointe et les limites liées à la disponibilité future des variables météo. 
+6   Visualisations minimales 
+ Évolution temporelle de la demande et profil moyen selon l’heure. 
+ Courbes des valeurs réelles et prédites sur une période du test. 
+ Comparaison des RMSE et erreurs moyennes par tranche horaire. 
+7   Livrables attendus 
+Notebook Jupyter / Python Code exécutable, documenté et reproductible, avec graphiques et résultats. 
+Rapport (3 à 5 pages) Contexte, préparation, méthodologie, résultats, discussion et conclusion. 
+Présentation (8 à 10 min) Synthèse des choix, comparaison des modèles et recommandations. 
+ 
